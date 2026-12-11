@@ -194,11 +194,11 @@ GEM
       rake (~> 13.3)
     googleapis-common-protos-types (1.25.0)
       google-protobuf (~> 4.26)
-    govuk_app_config (10.1.0)
+    govuk_app_config (10.2.0)
       connection_pool (< 4)
       logstasher (>= 2.1, < 4.0)
-      opentelemetry-exporter-otlp (>= 0.25, < 0.35)
-      opentelemetry-instrumentation-all (>= 0.39.1, < 0.98.0)
+      opentelemetry-exporter-otlp (>= 0.25, < 0.38)
+      opentelemetry-instrumentation-all (>= 0.39.1, < 0.102.0)
       opentelemetry-sdk (~> 1.2)
       ostruct (~> 0.6)
       plek (>= 4, < 7)
@@ -271,7 +271,6 @@ GEM
       mime-types-data (~> 3.2025, >= 3.2025.0507)
     mime-types-data (3.2026.1209)
     mini_mime (1.1.5)
-    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -294,9 +293,6 @@ GEM
       net-protocol
     netrc (0.11.0)
     nio4r (2.7.5)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
@@ -800,7 +796,7 @@ DEPENDENCIES
   faraday
   gds-api-adapters
   gds-sso
-  govuk_app_config (= 10.1.0)
+  govuk_app_config (= 10.2.0)
   govuk_document_types
   govuk_personalisation
   govuk_sidekiq
