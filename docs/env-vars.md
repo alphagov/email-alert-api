@@ -23,16 +23,14 @@ and all will be written to the log file.
 
 ### `ALERT_LISTENER_EMAIL_ACCOUNT`
 
-This environment variable is used to set which email address will receive copies of sent medical/travel alerts and it is configured in govuk-helm-charts. See [this config for Production](https://github.com/alphagov/govuk-helm-charts/blob/948ddd80fe7a09482c532a73507a455790c47eac/charts/app-config/values-production.yaml#L1010-L1011) as an example.
+This environment variable is used to set which email address will receive copies of sent medical/travel alerts and it is configured in govuk-helm-charts. See [this config for Production](https://github.com/alphagov/govuk-helm-charts/blob/ec8956aad7f3f18b683a06ba3b8d0732604871b8/charts/app-config/values-production.yaml#L1004-L1005) as an example.
 
-In Integration they are sent to the [Email Alert API Integration](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-integration) Google Group, and in Staging they are sent to the [Email Alert API Staging](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-staging) Google Group.
+In Integration and Staging they are sent to the [Email Alert API Support](https://outlook.cloud.microsoft/mail/email-alert-api-support@dsit.gov.uk/) Microsoft Outlook shared mailbox.
 
-In Production this is the [Email Alert API Alert Listener](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-alert-listener) Google Group.
+In Production this is the [Email Alert API Alert Listener](https://outlook.cloud.microsoft/mail/email-alert-api-alert-listener@dsit.gov.uk/) Microsoft Outlook shared mailbox.
 
 ### `BULK_MIGRATE_CONFIRMATION_EMAIL_ACCOUNT`
 
-This environment variable is used to set which email address will receive confirmation emails when the [data_migration:move_all_subscribers rake task](https://github.com/alphagov/email-alert-api/blob/f79ae54ebf6542434c9ec4fadae404f4c899cbaa/lib/tasks/data_migration.rake#L5) is run. It is configured in `govuk-helm-charts`, see [this config for Production](https://github.com/alphagov/govuk-helm-charts/blob/main/charts/app-config/values-production.yaml#L1012-L1013) as an example.
+This environment variable is used to set which email address will receive confirmation emails when the [data_migration:move_all_subscribers rake task](https://github.com/alphagov/email-alert-api/blob/f79ae54ebf6542434c9ec4fadae404f4c899cbaa/lib/tasks/data_migration.rake#L5) is run. It is configured in `govuk-helm-charts`, see [this config for Production](https://github.com/alphagov/govuk-helm-charts/blob/ec8956aad7f3f18b683a06ba3b8d0732604871b8/charts/app-config/values-production.yaml#L1006-L1007) as an example.
 
-In Integration they are sent to the [Email Alert API Integration](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-integration) Google Group, and in Staging they are sent to the [Email Alert API Staging](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-staging) Google Group.
-
-In Production this is the [Email Alert API Bulk Migrate](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-bulk-migrate/) Google Group.
+In all environments (Integration, Staging, Production) they are sent to the [Email Alert API Support](https://outlook.cloud.microsoft/mail/email-alert-api-support@dsit.gov.uk/) Microsoft Outlook shared mailbox.

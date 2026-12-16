@@ -26,13 +26,13 @@ There is a rake task to create a subscriber to both the medical and travel alert
 
 ```
 kubectl config use-context govuk-<ENVIRONMENT>
-kubectl -n apps deploy/email-alert-api -- rake 'alert_listeners:verify_or_create'
+govuk-cli jobrequest create email-alert-api --follow -- bundle exec rake alert_listeners:verify_or_create
 ```
 
-The listener subscribers receive emails into google group accounts:
-- Production: email-alert-api-alert-listener@digital.cabinet-office.gov.uk
-- Staging: email-alert-api-staging@digital.cabinet-office-gov.uk
-- Integration: email-alert-api-integration@digital.cabinet-office-gov.uk
+The listener subscribers receive emails into Microsoft Outlook shared mailboxes:
+- Production: [Email Alert API Alert Listener](https://outlook.cloud.microsoft/mail/email-alert-api-alert-listener@dsit.gov.uk/)
+- Staging: [Email Alert API Support](https://outlook.cloud.microsoft/mail/email-alert-api-support@dsit.gov.uk/)
+- Integration: [Email Alert API Support](https://outlook.cloud.microsoft/mail/email-alert-api-support@dsit.gov.uk/)
 
 See also [Receive emails from Email Alert API in Integration and Staging](receiving-emails-from-email-alert-api-in-integration-and-staging.md)
 
@@ -42,7 +42,7 @@ To test the alert in integration:
 
 1. Run [the task above](#manual-checking) (to create the listener)
 2. Create a [medical alert](https://specialist-publisher.integration.publishing.service.gov.uk/medical-safety-alerts) or [travel advice](https://travel-advice-publisher.integration.publishing.service.gov.uk/admin) update
-3. Wait one hour - you should see no alert initially (because hopefully the [integration listener account](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-integration) will have received the email)
+3. Wait one hour - you should see no alert initially (because hopefully the [Integration listener account](https://outlook.cloud.microsoft/mail/email-alert-api-support@dsit.gov.uk/) will have received the email)
 4. To trigger the alert, first find out the `content_id` of the alert you have just published, then open the console and update the emails for that.
 
 ```
@@ -62,5 +62,5 @@ To check the emails sent out for a specific Content ID (if an alert goes off), y
 
 ```
 kubectl config use-context govuk-<ENVIRONMENT>
-kubectl -n apps deploy/email-alert-api -- rake 'support:emails:stats_for_content_id[<CONTENT ID>,<START_DATE (optional)>,<END_DATE (optional)>]'
+govuk-cli jobrequest create email-alert-api --follow -- bundle exec rake  support:emails:stats_for_content_id[<CONTENT ID>,<START_DATE (optional)>,<END_DATE (optional)>]
 ```
