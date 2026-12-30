@@ -131,7 +131,7 @@ GEM
     diff-lcs (1.6.2)
     dig_rb (1.0.1)
     domain_name (0.7.20261117)
-    drb (2.2.3)
+    drb (2.3.2)
     equivalent-xml (0.6.0)
       nokogiri (>= 1.4.3)
     erb (6.0.7)
@@ -236,7 +236,7 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     jmespath (1.7.0)
-    json (2.21.2)
+    json (3.3.2)
     json-schema (6.2.1)
       addressable (~> 2.8)
       bigdecimal (>= 3.1, < 5)
@@ -762,7 +762,7 @@ GEM
     unicode-display_width (3.2.0)
       unicode-emoji (~> 4.1)
     unicode-emoji (4.2.0)
-    uri (1.1.2)
+    uri (1.1.4)
     useragent (0.16.11)
     version_gem (1.1.17)
     warden (1.2.9)
@@ -779,8 +779,8 @@ GEM
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
-    with_advisory_lock (7.6.0)
-      activerecord (>= 7.2)
+    with_advisory_lock (8.0.1)
+      activerecord (>= 8.1)
     zeitwerk (2.8.3)
 
 PLATFORMS
